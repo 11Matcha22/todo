@@ -1,0 +1,365 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: sans-serif;
+  background: #f0f2f5;
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+.container {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: 24px;
+  width: 100%;
+  max-width: 540px;
+}
+
+h1 {
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* ===== 入力エリア ===== */
+.input-area {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.sub-row {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.input-group label {
+  font-size: 0.85rem;
+  color: #666;
+  white-space: nowrap;
+}
+
+#task-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  transition: border-color 0.15s;
+}
+
+#task-input:focus {
+  outline: none;
+  border-color: #4a90e2;
+}
+
+#add-btn {
+  padding: 8px 16px;
+  background: #4a90e2;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+
+#add-btn:hover {
+  background: #357abd;
+}
+
+#deadline-input {
+  padding: 4px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  color: #333;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+#deadline-input:hover,
+#deadline-input:focus {
+  outline: none;
+  border-color: #4a90e2;
+}
+
+/* 優先度セレクター（入力欄） */
+.priority-selector {
+  display: flex;
+  gap: 4px;
+}
+
+.pri-sel-btn {
+  padding: 3px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s, transform 0.1s;
+}
+
+.pri-sel-btn:hover {
+  background: #f0f2f5;
+  border-color: #aaa;
+}
+
+.pri-sel-btn.active-high   { background: #e74c3c; color: #fff; border-color: #e74c3c; }
+.pri-sel-btn.active-medium { background: #e67e22; color: #fff; border-color: #e67e22; }
+.pri-sel-btn.active-low    { background: #3498db; color: #fff; border-color: #3498db; }
+
+/* ===== ツールバー ===== */
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.stats .sep  { color: #ccc; }
+#stat-total  { color: #555; font-weight: 600; }
+#stat-done   { color: #27ae60; font-weight: 600; }
+#stat-undone { color: #e67e22; font-weight: 600; }
+
+.toolbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.sort-label {
+  font-size: 0.8rem;
+  color: #999;
+  white-space: nowrap;
+}
+
+.sort-btn, .ctrl-btn {
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+  color: #555;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+  white-space: nowrap;
+}
+
+.sort-btn:hover, .ctrl-btn:hover {
+  background: #f0f2f5;
+  border-color: #aaa;
+}
+
+.sort-btn.active {
+  background: #4a90e2;
+  color: #fff;
+  border-color: #4a90e2;
+}
+
+.sort-btn.active:hover {
+  background: #357abd;
+  border-color: #357abd;
+}
+
+.ctrl-btn { margin-left: auto; }
+
+/* ===== タスクリスト ===== */
+#task-list {
+  list-style: none;
+}
+
+#task-list.hide-done .task-item.done {
+  display: none;
+}
+
+.task-item {
+  padding: 10px 8px;
+  border-bottom: 1px solid #eee;
+  border-radius: 6px;
+  transition: background 0.12s;
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+/* 短冊ホバー：全体がうっすら暗くなる */
+.task-item:hover {
+  background: #f5f7fa;
+}
+
+/* メイン行 */
+.task-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.task-item input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+  flex-shrink: 0;
+  accent-color: #4a90e2;
+}
+
+/* 優先度バッジ（タスク内） */
+.priority-badge {
+  flex-shrink: 0;
+  width: 24px;
+  height: 20px;
+  border-radius: 3px;
+  border: none;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.12s, transform 0.1s;
+}
+
+.priority-badge:hover {
+  opacity: 0.75;
+  transform: scale(1.12);
+}
+
+.priority-high   { background: #e74c3c; color: #fff; }
+.priority-medium { background: #e67e22; color: #fff; }
+.priority-low    { background: #3498db; color: #fff; }
+.priority-none   { background: #eee;    color: #bbb; }
+
+.task-label {
+  flex: 1;
+  font-size: 1rem;
+  color: #333;
+  word-break: break-all;
+  cursor: default;
+}
+
+.task-item.done .task-label {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+/* 編集インライン入力 */
+.edit-input {
+  flex: 1;
+  padding: 3px 6px;
+  border: 1px solid #4a90e2;
+  border-radius: 4px;
+  font-size: 1rem;
+  outline: none;
+  cursor: text;
+  user-select: text;
+}
+
+/* 編集・削除ボタン */
+.edit-btn, .delete-btn {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 3px 6px;
+  border-radius: 4px;
+  line-height: 1;
+  color: #ccc;
+  flex-shrink: 0;
+  transition: color 0.12s, background 0.12s;
+}
+
+.edit-btn:hover {
+  color: #4a90e2;
+  background: #e8f0fc;
+}
+
+.delete-btn:hover {
+  color: #e74c3c;
+  background: #fde8e8;
+}
+
+.task-item.editing .edit-btn {
+  color: #27ae60;
+}
+
+.task-item.editing .edit-btn:hover {
+  color: #27ae60;
+  background: #e6f7ee;
+}
+
+/* メタ行（登録日時・締切日） */
+.task-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 5px;
+  padding-left: 25px;
+  font-size: 0.76rem;
+  color: #bbb;
+  user-select: none;
+}
+
+.meta-created { white-space: nowrap; }
+
+.meta-deadline {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+/* 締切日の状態色 */
+.meta-deadline.deadline-past  { color: #e74c3c; font-weight: 600; }
+.meta-deadline.deadline-today { color: #e67e22; font-weight: 600; }
+.meta-deadline.deadline-soon  { color: #f39c12; }
+
+.deadline-field {
+  padding: 1px 4px;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  font-size: 0.76rem;
+  color: inherit;
+  background: transparent;
+  cursor: default;
+  transition: border-color 0.12s, background 0.12s;
+  user-select: auto;
+}
+
+.deadline-field:hover,
+.deadline-field:focus {
+  outline: none;
+  border-color: #4a90e2;
+  background: #fff;
+}

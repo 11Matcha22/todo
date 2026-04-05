@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToDoリスト</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>ToDoリスト</h1>
+
+    <div class="input-area">
+      <div class="input-row">
+        <input type="text" id="task-input" placeholder="タスクを入力..." autocomplete="off">
+        <button id="add-btn">追加</button>
+      </div>
+      <div class="input-row sub-row">
+        <div class="input-group">
+          <label for="deadline-input">締切日:</label>
+          <input type="date" id="deadline-input">
+        </div>
+        <div class="input-group">
+          <label>優先度:</label>
+          <div class="priority-selector">
+            <button class="pri-sel-btn" data-priority="high">高</button>
+            <button class="pri-sel-btn" data-priority="medium">中</button>
+            <button class="pri-sel-btn" data-priority="low">低</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="stats">
+        <span id="stat-total">全 0件</span>
+        <span class="sep">|</span>
+        <span id="stat-done">完了 0件</span>
+        <span class="sep">|</span>
+        <span id="stat-undone">未完了 0件</span>
+      </div>
+      <div class="toolbar-controls">
+        <span class="sort-label">並び替え:</span>
+        <button class="sort-btn" data-mode="none">ソート無し</button>
+        <button class="sort-btn active" data-mode="registration">登録順 ↓</button>
+        <button class="sort-btn" data-mode="status">状態順</button>
+        <button class="sort-btn" data-mode="deadline">締切日順</button>
+        <button id="toggle-done-btn" class="ctrl-btn">完了を非表示</button>
+      </div>
+    </div>
+
+    <ul id="task-list"></ul>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
